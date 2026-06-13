@@ -48,11 +48,11 @@ Expected result: Node builds successfully with the same generated `node_modules`
 
 ## Regression Boundary
 
-Changing these imports to `4.2.2` makes the Deno build pass:
+Changing these imports to `4.3.0` makes the Deno build pass:
 
 ```json
-"@tailwindcss/vite": "npm:@tailwindcss/vite@4.2.2",
-"tailwindcss": "npm:tailwindcss@4.2.2"
+"@tailwindcss/vite": "npm:@tailwindcss/vite@4.3.0",
+"tailwindcss": "npm:tailwindcss@4.3.0"
 ```
 
-The failure appears tied to the `node:module.registerHooks` path added in `@tailwindcss/node@4.3.1`. Deno exposes `node:module.registerHooks`, while Node `v22.14.0` does not in this local test, so Tailwind takes a different hook path under Deno.
+The failure appears to be introduced in `4.3.1` and tied to the `node:module.registerHooks` path added in `@tailwindcss/node@4.3.1`. Deno exposes `node:module.registerHooks`, while Node `v22.14.0` does not in this local test, so Tailwind takes a different hook path under Deno.
